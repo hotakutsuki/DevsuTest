@@ -1,0 +1,13 @@
+{
+  "name": "devsu-e2e-compra",
+  "version": "1.0.0",
+  "description": "Prueba E2E del flujo de compra en demoblaze.com con Cypress.io",
+  "scripts": {
+    "cypress:open": "cypress open",
+    "cypress:run": "cypress run",
+    "test": "cypress run"
+  },
+  "devDependencies": {
+    "cypress": "^13.13.0"
+  }
+}

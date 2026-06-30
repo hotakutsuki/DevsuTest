@@ -1,0 +1,57 @@
+========================================================================
+ PROYECTO 1 - PRUEBA E2E DE COMPRA (demoblaze.com)
+ conclusiones.txt  /  Hallazgos y conclusiones
+========================================================================
+
+OBJETIVO
+--------
+Validar de extremo a extremo el flujo de compra de demoblaze.com:
+agregar dos productos, visualizar el carrito, completar el formulario
+y finalizar la compra.
+
+HALLAZGOS
+---------
+1. El flujo de compra funciona correctamente de principio a fin: se
+   pueden agregar productos, verlos en el carrito, registrar la orden y
+   recibir la confirmacion "Thank you for your purchase!".
+
+2. La accion "Add to cart" se confirma mediante un alert NATIVO del
+   navegador ("Product added."), no un componente del DOM. Esto obliga a
+   manejar el evento window:alert en Cypress; de lo contrario es facil
+   creer que el producto se agrego sin haberlo confirmado realmente.
+
+3. El agregado de productos es asincrono (peticion AJAX). Si se navega al
+   carrito demasiado rapido, el item puede no haberse persistido todavia.
+   Se mitiga validando el alert de confirmacion antes de continuar.
+
+4. El carrito se basa en una cookie/sesion; cada ejecucion parte de un
+   carrito que puede arrastrar items previos. Para una prueba 100%
+   determinista conviene limpiar cookies/carrito al inicio.
+
+5. El formulario de compra (modal "Place Order") NO valida los datos:
+   permite finalizar la compra incluso con campos vacios o con un numero
+   de tarjeta invalido. Es un hallazgo de calidad: falta validacion de
+   entradas del lado del cliente.
+
+6. El recibo de confirmacion (SweetAlert) muestra Id, Amount, fecha,
+   nombre y tarjeta. Expone el numero de tarjeta ingresado en texto
+   plano, lo cual es una mala practica de seguridad/privacidad.
+
+7. La pagina genera excepciones de JavaScript de terceros no
+   relacionadas con el flujo; se ignoran con uncaught:exception para que
+   no produzcan falsos negativos.
+
+CONCLUSIONES
+------------
+- El caso de uso principal (compra E2E) queda automatizado y es
+  repetible con Cypress.io.
+- Cypress resulto adecuado para E2E web: manejo de alerts, modales y
+  validaciones del DOM con buena legibilidad.
+- Riesgos de calidad detectados en la aplicacion bajo prueba:
+  (a) ausencia de validacion en el formulario de compra y
+  (b) exposicion del numero de tarjeta en el recibo.
+- Recomendaciones:
+  * Agregar limpieza de carrito/cookies al inicio para mayor robustez.
+  * Parametrizar productos y datos del formulario (fixtures).
+  * Integrar la suite en un pipeline CI ejecutando "cypress run".
+========================================================================

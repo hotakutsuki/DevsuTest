@@ -1,0 +1,67 @@
+========================================================================
+ PROYECTO 1 - PRUEBA E2E DE COMPRA (demoblaze.com) - Cypress.io
+ ready.txt  /  Instrucciones paso a paso de ejecucion
+========================================================================
+
+DESCRIPCION
+-----------
+Prueba funcional automatizada (E2E) del flujo de compra en
+https://www.demoblaze.com/ que incluye:
+  1. Agregar dos productos al carrito
+  2. Visualizar el carrito
+  3. Completar el formulario de compra
+  4. Finalizar la compra
+
+REQUISITOS PREVIOS
+------------------
+- Node.js 18 o superior (probado con Node 20).
+- npm (incluido con Node).
+- Conexion a internet (la prueba corre contra el sitio real).
+- En modo headless, Cypress descarga Electron; para usar Chrome/Edge
+  debe tenerlos instalados.
+
+ESTRUCTURA
+----------
+01-e2e-compra/
+  package.json
+  cypress.config.js
+  cypress/
+    support/e2e.js
+    e2e/compra.cy.js        <- Caso de prueba E2E
+  ready.txt
+  conclusiones.txt
+
+PASOS DE EJECUCION
+------------------
+1) Ubicarse en la carpeta del proyecto:
+     cd devsu/01-e2e-compra
+
+2) Instalar dependencias:
+     npm install
+
+3) Ejecutar en modo headless (linea de comandos):
+     npm run cypress:run
+   o directamente:
+     npx cypress run
+
+   Para un navegador especifico:
+     npx cypress run --browser chrome
+
+4) Ejecutar en modo interactivo (abre el Test Runner):
+     npm run cypress:open
+   Luego seleccionar "E2E Testing" y abrir el spec "compra.cy.js".
+
+RESULTADOS Y REPORTES
+---------------------
+- Salida de resultados (PASS/FAIL) en la consola.
+- Videos de la ejecucion:     cypress/videos/
+- Capturas en caso de fallo:  cypress/screenshots/
+  (Estas carpetas se generan automaticamente y estan en .gitignore.)
+
+NOTAS
+-----
+- Al agregar un producto, demoblaze muestra un alert nativo "Product added.";
+  la prueba lo captura y valida en cypress/support/e2e.js.
+- baseUrl esta configurada en cypress.config.js (https://www.demoblaze.com).
+- Los productos usados son "Samsung galaxy s6" y "Nokia lumia 1520".
+========================================================================

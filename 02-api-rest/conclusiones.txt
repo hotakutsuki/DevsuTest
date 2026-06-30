@@ -1,0 +1,84 @@
+========================================================================
+ PROYECTO 2 - PRUEBAS DE SERVICIOS REST (signup/login)
+ conclusiones.txt  /  Hallazgos y conclusiones
+========================================================================
+
+OBJETIVO
+--------
+Probar los servicios REST de signup y login de demoblaze.com,
+identificando las ENTRADAS y capturando las SALIDAS de cada caso.
+
+ENTRADAS Y SALIDAS (resultados reales capturados)
+-------------------------------------------------
+Endpoints:
+  Signup -> POST https://api.demoblaze.com/signup
+  Login  -> POST https://api.demoblaze.com/login
+Body (JSON): { "username": "<usuario>", "password": "<Base64>" }
+El password se envia codificado en Base64 (ej. "Password123" -> "UGFzc3dvcmQxMjM=").
+
+CASO 1 - Signup, nuevo usuario
+  Entrada : username nuevo + password (Base64)
+  Salida  : HTTP 200, cuerpo vacio  ""        => usuario creado con exito
+
+CASO 2 - Signup, usuario ya existente
+  Entrada : el mismo username del caso 1
+  Salida  : HTTP 200
+            {"errorMessage":"This user already exist."}
+
+CASO 3 - Login, usuario y password correctos
+  Entrada : username + password validos (Base64)
+  Salida  : HTTP 200, string
+            "Auth_token: <token>"               => autenticacion exitosa
+
+CASO 4 - Login, password incorrecto
+  Entrada : username valido + password equivocado
+  Salida  : HTTP 200
+            {"errorMessage":"Wrong password."}
+
+CASO 5 - Login, usuario inexistente
+  Entrada : username que no existe
+  Salida  : HTTP 200
+            {"errorMessage":"User does not exist."}
+
+HALLAZGOS
+---------
+1. La API SIEMPRE responde HTTP 200, incluso ante errores de negocio
+   (usuario duplicado, password incorrecto, usuario inexistente). El
+   resultado real se distingue solo por el cuerpo de la respuesta, no por
+   el codigo de estado. Esto rompe las buenas practicas REST, donde se
+   esperaria 201 (creado), 400/409 (conflicto) o 401 (no autorizado).
+
+2. El exito de signup se representa con un cuerpo VACIO (""), lo cual es
+   poco descriptivo; no devuelve un objeto ni un mensaje de confirmacion.
+
+3. El password viaja codificado en Base64, NO cifrado. Base64 es
+   reversible y no aporta seguridad; cualquiera puede decodificarlo. La
+   credencial deberia protegerse con TLS + hashing del lado del servidor.
+
+4. El login exitoso devuelve un "Auth_token" que es, en la practica, el
+   username codificado en Base64 + un sufijo; es predecible y debil como
+   token de sesion.
+
+5. Los mensajes de error de login diferencian entre "User does not exist."
+   y "Wrong password.". Esto facilita la enumeracion de usuarios validos
+   (user enumeration), un riesgo de seguridad.
+
+6. Las respuestas son inconsistentes en formato: a veces un string
+   (login ok, signup ok) y a veces un objeto JSON (errores).
+
+CONCLUSIONES
+------------
+- Los cuatro casos requeridos (mas un caso extra de usuario inexistente)
+  quedan automatizados y validados con sus salidas reales.
+- Cypress.io, mediante cy.request(), resulto efectivo para pruebas de
+  servicios REST sin necesidad de una herramienta adicional, permitiendo
+  aserciones claras sobre status y cuerpo de la respuesta.
+- Se detectan debilidades de diseno y seguridad en la API: uso de 200
+  para todos los casos, Base64 en vez de cifrado, token debil, formato de
+  respuesta inconsistente y enumeracion de usuarios.
+- Recomendaciones:
+  * Usar codigos HTTP semanticos (201, 400, 401, 409).
+  * Estandarizar el formato de respuesta (siempre JSON con estructura fija).
+  * Unificar el mensaje de error de login para evitar enumeracion.
+  * No exponer credenciales en Base64; aplicar hashing del lado servidor.
+========================================================================

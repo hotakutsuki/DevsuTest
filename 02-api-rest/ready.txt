@@ -1,0 +1,71 @@
+========================================================================
+ PROYECTO 2 - PRUEBAS DE SERVICIOS REST (signup/login) - Cypress.io
+ ready.txt  /  Instrucciones paso a paso de ejecucion
+========================================================================
+
+DESCRIPCION
+-----------
+Pruebas automatizadas de los servicios REST de demoblaze.com usando
+cy.request() de Cypress:
+  Signup: POST https://api.demoblaze.com/signup
+  Login:  POST https://api.demoblaze.com/login
+
+Casos cubiertos:
+  1. Crear un nuevo usuario en signup
+  2. Intentar crear un usuario ya existente
+  3. Usuario y password correcto en login
+  4. Usuario y password incorrecto en login
+  5. (extra) Usuario inexistente en login
+
+REQUISITOS PREVIOS
+------------------
+- Node.js 18 o superior (probado con Node 20).
+- npm (incluido con Node).
+- Conexion a internet (las pruebas corren contra la API real).
+
+ESTRUCTURA
+----------
+02-api-rest/
+  package.json
+  cypress.config.js
+  cypress/
+    support/e2e.js
+    e2e/signup-login.cy.js   <- Casos de prueba de API
+  ready.txt
+  conclusiones.txt
+
+PASOS DE EJECUCION
+------------------
+1) Ubicarse en la carpeta del proyecto:
+     cd devsu/02-api-rest
+
+2) Instalar dependencias:
+     npm install
+
+3) Ejecutar en modo headless (linea de comandos):
+     npm run cypress:run
+   o directamente:
+     npx cypress run
+
+4) Ejecutar en modo interactivo (Test Runner):
+     npm run cypress:open
+   Seleccionar "E2E Testing" y abrir el spec "signup-login.cy.js".
+
+DATOS DE ENTRADA
+----------------
+- username: se genera unico por ejecucion (qa_user_<timestamp>) para que
+  el caso "nuevo usuario" siempre sea valido.
+- password: 'Password123' codificado en Base64 con btoa(), igual que el
+  frontend de demoblaze.
+
+VER SALIDAS DE LA API
+---------------------
+Cada caso registra la respuesta con cy.log(...). En el Test Runner o en
+la salida de "cypress run" se ven las salidas reales de cada servicio.
+
+NOTAS
+-----
+- baseUrl esta configurada en cypress.config.js (https://api.demoblaze.com).
+- failOnStatusCode:false permite inspeccionar respuestas de error sin que
+  Cypress aborte el test.
+========================================================================
