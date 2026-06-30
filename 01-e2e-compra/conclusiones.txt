@@ -16,7 +16,7 @@ HALLAZGOS
    recibir la confirmacion "Thank you for your purchase!".
 
 2. La accion "Add to cart" se confirma mediante un alert NATIVO del
-   navegador ("Product added."), no un componente del DOM. Esto obliga a
+   navegador ("Product added"), no un componente del DOM. Esto obliga a
    manejar el evento window:alert en Cypress; de lo contrario es facil
    creer que el producto se agrego sin haberlo confirmado realmente.
 

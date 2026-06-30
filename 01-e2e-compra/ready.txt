@@ -60,7 +60,7 @@ RESULTADOS Y REPORTES
 
 NOTAS
 -----
-- Al agregar un producto, demoblaze muestra un alert nativo "Product added.";
+- Al agregar un producto, demoblaze muestra un alert nativo "Product added";
   la prueba lo captura y valida en cypress/support/e2e.js.
 - baseUrl esta configurada en cypress.config.js (https://www.demoblaze.com).
 - Los productos usados son "Samsung galaxy s6" y "Nokia lumia 1520".

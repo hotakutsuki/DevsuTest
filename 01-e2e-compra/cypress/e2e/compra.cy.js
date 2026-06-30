@@ -35,7 +35,7 @@ describe('Demoblaze - Flujo de compra E2E', () => {
     // Confirmamos que la pagina emitio el alert de confirmacion.
     cy.wrap(alertStub, { timeout: 12000 }).should(
       'have.been.calledWith',
-      'Product added.'
+      'Product added'
     )
   }
 
